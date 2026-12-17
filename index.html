@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>นั่งตรงนี้ เห็นแบบไหน · สนามกีฬา 700 ปี</title>
+<meta name="claude:search" content="Concert seat view and ticket price zone planner for a stadium: centre stage with LED wall facing the VIP stand, price zones coloured on the seat map with editable prices and sell-out revenue, tap any seat or zone to see the 3D view from there with crowd and raised phones, night show with moving lights, fireworks and sound delay by distance, sun and shade by date and time. Thai-language seat viewer like a ticket seat-map preview.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1ea,#0e1512);--panel:light-dark(#ffffffeb,#141c19e6);--ink:light-dark(#13201a,#e8efe9);--mut:light-dark(#4d5c54,#9fb0a6);--acc:#c4563f;--ok:light-dark(#2f7a46,#6fcf8f);--warn:light-dark(#a3521a,#f0a868);--line:light-dark(#d5dbd3,#2a3832)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans Thai",system-ui,sans-serif;overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.card{background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+#head{position:fixed;top:12px;left:12px;max-width:min(430px,calc(100% - 340px))}
+h1{margin:0;font-size:20px;line-height:1.2;font-weight:700}
+.sub{color:var(--mut);font-size:13px;margin-top:4px}
+#side{position:fixed;right:12px;top:12px;width:320px;max-height:calc(100% - 24px);overflow:auto}
+#side h2{font-size:13px;color:var(--mut);margin:14px 0 6px;font-weight:600}
+#side h2:first-child{margin-top:0}
+button,select,input[type=date]{font:inherit;font-size:14px;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+button{cursor:pointer}
+button:hover{border-color:var(--acc)}
+button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+select{width:100%}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;border:0;border-radius:0;min-height:38px;padding:4px 8px;font-size:13px;background:transparent}
+.seg button.on{background:var(--acc);color:#fff}
+.sl{display:grid;grid-template-columns:52px 1fr 48px;gap:8px;align-items:center;font-size:14px;min-height:36px}
+.sl output{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+label.ck{display:flex;align-items:center;gap:8px;min-height:34px;font-size:14px;cursor:pointer}
+label.ck input{width:18px;height:18px;accent-color:var(--acc)}
+.go{width:100%;margin-top:8px;background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.btns{display:flex;gap:6px;flex-wrap:wrap}.btns button{flex:1}
+#tiers{display:grid;gap:6px}
+.tier{display:grid;grid-template-columns:12px 1fr auto;gap:4px 8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+.tier .sw{width:12px;height:12px;border-radius:3px}
+.tier .nm{font-size:13px;font-weight:600;line-height:1.3}
+.tier .ct{grid-column:2;font-size:12px;color:var(--mut)}
+.tier .pr{display:flex;align-items:center;gap:2px;font-size:13px}
+.tier input{width:74px;font:inherit;font-size:13px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);text-align:right}
+.tier button{grid-column:3;grid-row:2;min-height:30px;padding:2px 10px;font-size:12px}
+.tier.cl{opacity:.75}
+#rev{font-size:14px;margin-top:8px}#rev b{font-size:16px}
+#info{position:fixed;left:50%;top:12px;transform:translateX(-50%);display:none;min-width:280px;max-width:calc(100% - 24px)}
+#info b{font-size:16px}
+#info .tg{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:6px;color:#fff;font-size:13px;font-weight:600}
+#info dl{display:grid;grid-template-columns:auto 1fr;gap:1px 12px;margin:6px 0 0;font-size:13px}
+#info dt{color:var(--mut)}#info dd{margin:0;font-weight:600}
+.good{color:var(--ok)}.bad{color:var(--warn)}
+#bar{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 24px)}
+#hint{position:fixed;left:50%;bottom:calc(64px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:14px;pointer-events:none;text-align:center}
+#load{position:fixed;inset:0;display:grid;place-items:center;font-size:16px;color:var(--mut)}
+#tog{display:none}
+.mut{color:var(--mut);font-size:12px;margin-top:8px}
+@media(max-width:760px){
+ #head{right:12px;max-width:none;padding:8px 12px}#head .sub{display:none}h1{font-size:16px}
+ #side{top:auto;bottom:calc(60px + env(safe-area-inset-bottom));left:8px;right:8px;width:auto;max-height:55%;display:none}#side.open{display:block}
+ #tog{display:inline-block}#info{top:58px;min-width:0;width:calc(100% - 16px);padding:8px 12px}#info dl{grid-template-columns:auto 1fr auto 1fr}
+ #hint{bottom:calc(60px + env(safe-area-inset-bottom))}#bar button{padding:6px 10px}
+}
+</style>
+</head>
+<body>
+<div id="load">กำลังโหลดสนาม…</div>
+<canvas id="c"></canvas>
+<div id="head" class="card"><h1>นั่งตรงนี้ เห็นแบบไหน · สนามกีฬา 700 ปี</h1><div class="sub">แตะอัฒจันทร์เพื่อลองดูวิว · ในโหมดนั่ง ลากเพื่อหันมอง ล้อเมาส์/สองนิ้วเพื่อซูม</div></div>
+<div id="info" class="card" aria-live="polite"></div>
+<aside id="side" class="card">
+    <div class="seg" id="ev" hidden><button data-v="foot">สนามเปล่า</button></div>
+  <div id="conBox">
+  <h2>โซนบัตรและราคา (แก้ราคาได้)</h2>
+  <label class="ck"><input type="checkbox" id="mapC" checked>แสดงสีโซนบนผัง</label>
+  <div id="tiers"></div>
+  <div id="rev"></div>
+  <h2>โชว์</h2>
+  <div class="btns"><button id="nightB">โชว์กลางคืน</button><button id="fwB">จุดพลุ</button></div>
+  <label class="ck"><input type="checkbox" id="autoC" checked>พลุอัตโนมัติตอนกลางคืน</label>
+  <label class="ck"><input type="checkbox" id="sndC">เปิดเสียง (ดนตรี เสียงคน พลุ)</label>
+  </div>
+  <h2>เลือกที่นั่งเอง</h2>
+  <select id="zone" aria-label="โซนอัฒจันทร์"></select>
+  <div class="sl"><span>แถว</span><input id="rowR" type="range" min="1" max="24" value="10" aria-label="แถว"><output id="rowO">10</output></div>
+  <div class="sl"><span>ที่นั่ง</span><input id="seatR" type="range" min="1" max="100" value="50" aria-label="เลขที่นั่ง"><output id="seatO">50</output></div>
+  <button class="go" id="goSeat">นั่งที่นี่</button>
+  <h2>ผู้ชม</h2>
+  <label class="ck"><input type="checkbox" id="crowdC" checked>มีคนเต็มสนาม</label>
+  <div class="seg" id="pose"><button data-v="sit">นั่ง</button><button data-v="stand">ยืน</button></div>
+  <label class="ck"><input type="checkbox" id="phoneC" checked>คนข้างหน้ายกมือถือถ่าย</label>
+  <h2>วันและเวลา (เวลาไทย)</h2>
+  <input type="date" id="date" aria-label="วันที่" style="width:100%">
+  <div class="sl"><span>เวลา</span><input id="timeR" type="range" min="300" max="1410" step="10" value="1110" aria-label="เวลา"><output id="timeO">18:30</output></div>
+  <h2>ความลื่น</h2>
+  <div class="seg" id="q"><button data-v="lo">ลื่นไหล</button><button data-v="hi">ภาพสวย</button></div>
+  <div class="mut">โมเดลสเกลจริงแบบประมาณจากแปลน ตอนนี้ยังไม่มีเวที รอผังใหม่</div>
+</aside>
+<div id="hint" class="card">แตะอัฒจันทร์เพื่อดูวิว</div>
+<nav id="bar"><button id="ovB">ภาพรวม</button><button id="lookB">หันไปที่เวที</button><button id="zIn" aria-label="ซูมเข้า">ซูม +</button><button id="zOut" aria-label="ซูมออก">ซูม −</button><button id="tog">ตั้งค่า</button></nav>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+{
+const $=id=>document.getElementById(id);
+const mobile=matchMedia('(pointer:coarse)').matches||innerWidth<760;
+const st={mode:'over',ev:'foot',crowd:true,pose:'stand',phone:true,q:mobile?'lo':'hi',seat:-1,floor:null,fov:60,map:true,auto:true,snd:false};
+// ---------- renderer / scene ----------
+const cv=$('c');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:!mobile,powerPreference:'high-performance'});
+R.shadowMap.type=THREE.PCFSoftShadowMap;
+const S=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(45,1,0.1,3000);
+const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.maxDistance=800;ctl.minDistance=5;ctl.maxPolarAngle=Math.PI*0.495;
+const hemi=new THREE.HemisphereLight(0xffffff,0x8a8a7a,1.4);S.add(hemi);
+const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.castShadow=true;
+Object.assign(sun.shadow.camera,{left:-190,right:190,top:190,bottom:-190,near:10,far:900});sun.shadow.bias=-0.0006;S.add(sun);S.add(sun.target);
+const lamp=new THREE.HemisphereLight(0xfff6e0,0x404040,0);S.add(lamp);
+// three coords: x = East, y = Up, z = South (north = -z). Stage faces the VIP stand (west, -x).
+const box=(w,h,d,x,y,z,mat)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);return m};
+// ---------- centre stage: 18 m long (north-south), 4.8 m deep, LED wall 18 m facing VIP ----------
+const SW=18,SD=4.8,SH=1.8;           // stage width, depth, deck height
+const SX0=-SD/2,SX1=SD/2;            // front edge (west) / back edge
+const stage=new THREE.Group();S.add(stage);
+const mDeck=new THREE.MeshStandardMaterial({color:0x1d1f24,roughness:.8});
+const mTruss=new THREE.MeshStandardMaterial({color:0x3a3d44,metalness:.4,roughness:.5});
+const mSpk=new THREE.MeshStandardMaterial({color:0x15161a,roughness:.9});
+const mBar=new THREE.MeshStandardMaterial({color:0x8a8f96,metalness:.3});
+const mTent=new THREE.MeshStandardMaterial({color:0xe9e9e4,roughness:.9});
+const mEdge=new THREE.MeshBasicMaterial({color:0x6aa8ff});
+stage.add(box(SD,SH,SW,0,SH/2,0,mDeck));
+stage.add(box(0.15,0.12,SW,SX0,SH+0.02,0,mEdge));                         // lit front edge
+// LED wall: canvas texture, animated
+const ledCv=document.createElement('canvas');ledCv.width=384;ledCv.height=150;const lctx=ledCv.getContext('2d');
+const ledTex=new THREE.CanvasTexture(ledCv);ledTex.colorSpace=THREE.SRGBColorSpace;
+const LED_H=7,LED_Y0=SH+0.4;
+const ledMat=new THREE.MeshBasicMaterial({map:ledTex,toneMapped:false});
+const led=new THREE.Mesh(new THREE.PlaneGeometry(SW,LED_H),ledMat);led.rotation.y=-Math.PI/2;led.position.set(SX1-0.1,LED_Y0+LED_H/2,0);stage.add(led);
+stage.add(box(0.4,LED_H+0.4,SW+0.4,SX1+0.15,LED_Y0+LED_H/2,0,mSpk));        // back of the screen
+// truss: 4 towers + roof grid at 11 m
+const TR_Y=11.5;
+for(const x of[SX0-0.6,SX1+0.6])for(const z of[-SW/2-1.2,SW/2+1.2])stage.add(box(0.6,TR_Y,0.6,x,TR_Y/2,z,mTruss));
+for(const x of[SX0-0.6,SX1+0.6])stage.add(box(0.6,0.6,SW+3,x,TR_Y,0,mTruss));
+for(let k=0;k<7;k++)stage.add(box(SD+1.8,0.4,0.4,0,TR_Y,-SW/2-1.2+k*(SW+2.4)/6,mTruss));
+// sound: hung line arrays both sides + subs in front
+for(const s of[-1,1]){stage.add(box(1.1,6,1.2,SX0-0.4,TR_Y-4.2,s*(SW/2+2.6),mSpk));stage.add(box(0.5,TR_Y,0.5,SX0-0.4,TR_Y/2,s*(SW/2+3.4),mTruss));
+  for(let k=0;k<3;k++)stage.add(box(1.0,1.0,1.4,SX0-1.2,0.5,s*(2+k*3.2),mSpk));}
+const BAR_X=SX0-2.5;stage.add(box(0.4,1.1,SW+12,BAR_X,0.55,0,mBar));     // front barricade
+const FOH={x:-27,z:0,hx:4,hz:4.5};stage.add(box(8,0.8,9,FOH.x,0.4,FOH.z,mDeck));stage.add(box(8,3.8,9,FOH.x,2.7,FOH.z,mTent));
+// moving-head beams on the roof truss, pointing out to the audience (night only)
+const beams=[];
+for(let i=0;i<12;i++){const g=new THREE.ConeGeometry(2.8,70,18,1,true);g.translate(0,-35,0);g.rotateX(Math.PI);
+  const mat=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.14,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+  const b=new THREE.Mesh(g,mat);b.position.set(i%2?SX0-0.6:SX1+0.6,TR_Y-0.3,-SW/2+i*SW/11);stage.add(b);beams.push(b)}
+// floor beams from the stage front
+for(let i=0;i<6;i++){const g=new THREE.ConeGeometry(1.6,55,14,1,true);g.translate(0,-27.5,0);g.rotateX(Math.PI);
+  const mat=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.12,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+  const b=new THREE.Mesh(g,mat);b.position.set(SX0+0.2,SH+0.2,-SW/2+1+i*(SW-2)/5);b.userData.floor=true;stage.add(b);beams.push(b)}
+// ---------- price zones ----------
+const DEF=[
+ {id:'pit',name:'ยืน PIT (A, B) หน้าเวที',price:6500,col:'#e0457b'},
+ {id:'vip',name:'นั่ง VIP ใต้หลังคา',price:5500,col:'#9b59d0'},
+ {id:'ga',name:'ยืน GA (C, D)',price:4500,col:'#f08a3c'},
+ {id:'wl',name:'นั่งอัฒจันทร์ตะวันตก ชั้นล่าง',price:3500,col:'#d4a417'},
+ {id:'wu',name:'นั่งอัฒจันทร์ตะวันตก ชั้นบน',price:2500,col:'#3fae6a'},
+ {id:'n',name:'นั่งฝั่งเหนือ/ใต้ มองเฉียง',price:2000,col:'#2f8fd6'},
+ {id:'s',name:'นั่งฝั่งเหนือ/ใต้ มองด้านข้าง',price:1200,col:'#5a7290'}];
+let TIERS=DEF.map(t=>({...t}));
+try{const sv=JSON.parse(localStorage.getItem('seat700-prices')||'null');if(sv)TIERS.forEach(t=>{if(sv[t.id]>0)t.price=sv[t.id]})}catch(e){}
+const TI=Object.fromEntries(TIERS.map((t,i)=>[t.id,i]));
+// floor zones (west half of the pitch, in front of the stage). rect x0..x1, z0..z1
+const FZ=[
+ {name:'A',tier:'pit',r:[-18,BAR_X-0.3,-22,-0.6]},
+ {name:'B',tier:'pit',r:[-18,BAR_X-0.3,0.6,22]},
+ {name:'C',tier:'ga',r:[-33.5,-19,-38,-0.6]},
+ {name:'D',tier:'ga',r:[-33.5,-19,0.6,38]}];
+const inFZ=(x,z)=>FZ.find(f=>x>f.r[0]&&x<f.r[1]&&z>f.r[2]&&z<f.r[3]);
+const inFOH=(x,z)=>Math.abs(x-FOH.x)<FOH.hx+0.6&&Math.abs(z-FOH.z)<FOH.hz+0.6;
+const fzGroup=new THREE.Group();S.add(fzGroup);
+for(const f of FZ){const [x0,x1,z0,z1]=f.r;const col=new THREE.Color(TIERS[TI[f.tier]].col);
+  const pl=new THREE.Mesh(new THREE.PlaneGeometry(x1-x0,z1-z0),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.45,depthWrite:false}));
+  pl.rotation.x=-Math.PI/2;pl.position.set((x0+x1)/2,0.06,(z0+z1)/2);fzGroup.add(pl);
+  for(const [w,d,x,z] of[[x1-x0,0.15,(x0+x1)/2,z0],[x1-x0,0.15,(x0+x1)/2,z1],[0.15,z1-z0,x0,(z0+z1)/2],[0.15,z1-z0,x1,(z0+z1)/2]])stage.add(box(w,1.1,d,x,0.55,z,mBar))}
+// ---------- seats, tiers, tiles ----------
+let seats=null,seatTier=null,tierSeats=[],tierCycle={};
+function stageAngle(x,z){const v=new THREE.Vector2(x-0,z-0);return Math.acos(Math.max(-1,Math.min(1,-v.x/v.length())))*180/Math.PI} // 0 = straight in front (west)
+function assignTiers(){
+  seatTier=new Int8Array(seats.n);tierSeats=TIERS.map(()=>[]);
+  for(let i=0;i<seats.n;i++){const zid=seats.zones[seats.zone[i]].id,row=seats.row[i];const ang=stageAngle(seats.X[i],seats.Yt[i]);let t;
+    if(ang>100)t=-1;                                   // behind the LED wall: not sold
+    else if(zid==='VIP')t=TI.vip;
+    else if(zid==='WN'||zid==='WS')t=row<24?TI.wl:TI.wu;
+    else t=ang<=72?TI.n:TI.s;
+    seatTier[i]=t;if(t>=0)tierSeats[t].push(i)}
+  const sf=stageFront();
+  tierSeats.forEach(L=>L.sort((a,b)=>dist2(a,sf)-dist2(b,sf)));
+}
+const dist2=(i,p)=>(seats.X[i]-p.x)**2+(seats.Z[i]-p.y)**2+(seats.Yt[i]-p.z)**2;
+let tiles=null;const GREY=new THREE.Color(0x555b60);
+function makeTiles(){
+  const g=new THREE.BoxGeometry(.44,.1,.5);g.translate(0,.05,0);
+  tiles=new THREE.InstancedMesh(g,new THREE.MeshBasicMaterial({color:0xffffff}),seats.n);tiles.matrixAutoUpdate=false;
+  const m=new THREE.Matrix4(),q=new THREE.Quaternion(),p=new THREE.Vector3(),s1=new THREE.Vector3(1,1,1),up=new THREE.Vector3(0,1,0);
+  for(let i=0;i<seats.n;i++){q.setFromAxisAngle(up,seats.yaw[i]);p.set(seats.X[i],seats.Z[i],seats.Yt[i]);m.compose(p,q,s1);tiles.setMatrixAt(i,m)}
+  S.add(tiles);colorTiles();
+}
+function colorTiles(){if(!tiles)return;const cs=TIERS.map(t=>new THREE.Color(t.col));for(let i=0;i<seats.n;i++)tiles.setColorAt(i,seatTier[i]>=0?cs[seatTier[i]]:GREY);tiles.instanceColor.needsUpdate=true}
+// labels
+const labels=new THREE.Group();S.add(labels);
+function label(text,col,x,y,z,w){const c=document.createElement('canvas');c.width=512;c.height=112;const g=c.getContext('2d');
+  g.fillStyle='rgba(15,20,18,.82)';g.beginPath();g.roundRect(4,4,504,104,22);g.fill();g.fillStyle=col;g.beginPath();g.roundRect(18,30,52,52,10);g.fill();
+  g.fillStyle='#fff';g.font='600 44px "IBM Plex Sans Thai",sans-serif';g.textBaseline='middle';g.fillText(text,86,58,410);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));
+  s.scale.set(w,w*112/512,1);s.position.set(x,y,z);s.renderOrder=10;labels.add(s)}
+const fmt=n=>n.toLocaleString('th-TH');
+const ZTH={E1:'E1',E2:'E2',E3:'E3',E4:'E4',N2:'N2',N1:'N1',WN:'W เหนือ',VIP:'VIP',WS:'W ใต้',S1W:'S1 ตะวันตก',S1E:'S1 ตะวันออก'};
+const ZFULL={E1:'E1 ตะวันออก',E2:'E2 ตะวันออก',E3:'E3 ตะวันออก',E4:'E4 ตะวันออก',N2:'N2 เหนือ (ฝั่งตะวันออก)',N1:'N1 เหนือ (ฝั่งตะวันตก)',WN:'ตะวันตก ฝั่งเหนือ',VIP:'VIP ตะวันตก',WS:'ตะวันตก ฝั่งใต้',S1W:'S1 ใต้ (ฝั่งตะวันตก)',S1E:'S1 ใต้ (ฝั่งตะวันออก)'};
+function makeLabels(){labels.clear();
+  // one label per (stand zone, tier) group
+  const grp={};for(let i=0;i<seats.n;i++){const k=seats.zone[i]+':'+seatTier[i];(grp[k]=grp[k]||[]).push(i)}
+  for(const [k,L] of Object.entries(grp)){if(L.length<60)continue;const [zi,t]=k.split(':').map(Number);let x=0,y=0,z=0;for(const i of L){x+=seats.X[i];y+=seats.Z[i];z+=seats.Yt[i]}
+    x/=L.length;y/=L.length;z/=L.length;const zid=seats.zones[zi].id;
+    if(t<0)label(`${ZTH[zid]} · ไม่เปิดขาย`,'#555b60',x,y+6,z,15);else label(`${ZTH[zid]} · ฿${fmt(TIERS[t].price)}`,TIERS[t].col,x,y+6,z,15)}
+  for(const f of FZ){const t=TIERS[TI[f.tier]];label(`${f.name} · ฿${fmt(t.price)}`,t.col,(f.r[0]+f.r[1])/2,5,(f.r[2]+f.r[3])/2,13)}
+}
+// ---------- crowd ----------
+const legs=new THREE.BoxGeometry(.34,.85,.22);legs.translate(0,.425,0);
+const torso=new THREE.BoxGeometry(.44,.62,.26);torso.translate(0,1.16,0);
+const colr=(g,c)=>{const a=new Float32Array(g.attributes.position.count*3);for(let i=0;i<a.length;i+=3){a[i]=c[0];a[i+1]=c[1];a[i+2]=c[2]}g.setAttribute('color',new THREE.BufferAttribute(a,3));return g};
+const bodyG=mergeGeometries([colr(legs,[.22,.22,.27]),colr(torso,[1,1,1])]);
+const headG=new THREE.IcosahedronGeometry(.115,0);headG.translate(0,1.6,0);
+const phoneG=new THREE.PlaneGeometry(.075,.15);
+let CAP=0,bodyM,headM,phoneM,seatRand,floorPts=[];
+const shirts=[0xd94841,0x2e6fd8,0xf2f2f2,0x222222,0x37a35a,0xf2c230,0x8a4fd1,0xe27f2b,0x4fb6d8,0xe05a9b].map(c=>new THREE.Color(c));
+const skins=[0xe8c3a0,0xd9a77f,0xc28d62,0xa8724b].map(c=>new THREE.Color(c));
+const rnd=(i=>()=>{i=(i*1664525+1013904223)>>>0;return i/4294967296})(7);
+function makeCrowd(){
+  for(const f of FZ){const [x0,x1,z0,z1]=f.r;for(let x=x0+0.45;x<x1-0.3;x+=0.82)for(let z=z0+0.45;z<z1-0.3;z+=0.82){const px=x+(rnd()-.5)*.4,pz=z+(rnd()-.5)*.4;if(!inFOH(px,pz))floorPts.push([px,pz,(rnd()-.5)*0.8])}}
+  CAP=seats.n+floorPts.length;
+  bodyM=new THREE.InstancedMesh(bodyG,new THREE.MeshLambertMaterial({vertexColors:true}),CAP);
+  headM=new THREE.InstancedMesh(headG,new THREE.MeshLambertMaterial({color:0xffffff}),CAP);
+  phoneM=new THREE.InstancedMesh(phoneG,new THREE.MeshBasicMaterial({color:0xe4f0ff,side:THREE.DoubleSide}),CAP);
+  for(let i=0;i<CAP;i++){bodyM.setColorAt(i,shirts[(rnd()*shirts.length)|0]);headM.setColorAt(i,skins[(rnd()*skins.length)|0])}
+  seatRand=new Float32Array(CAP);for(let i=0;i<CAP;i++)seatRand[i]=rnd();
+  for(const m of[bodyM,headM,phoneM]){m.frustumCulled=false;m.matrixAutoUpdate=false;S.add(m)}
+}
+const M4=new THREE.Matrix4(),Q=new THREE.Quaternion(),P3=new THREE.Vector3(),SC=new THREE.Vector3(),UP=new THREE.Vector3(0,1,0),ONE=new THREE.Vector3(1,1,1);
+const PH=new THREE.Matrix4(),PO=new THREE.Matrix4(),RX=new THREE.Matrix4().makeRotationX(-.25);
+function layoutCrowd(){
+  if(!bodyM)return;
+  const dens=st.q==='lo'?0.72:0.92,stand=st.pose==='stand',ph=st.phone,conc=st.ev==='con';
+  const tgt=focus();let k=0,kp=0;
+  const put=(x,y,z,yaw,sy,own)=>{Q.setFromAxisAngle(UP,yaw);P3.set(x,y,z);SC.set(1,sy,1);M4.compose(P3,Q,SC);bodyM.setMatrixAt(k,M4);headM.setMatrixAt(k,M4);k++;
+    if(own){PH.compose(P3,Q,ONE);PO.makeTranslation(0,stand?1.95:1.45,.3);PH.multiply(PO).multiply(RX);phoneM.setMatrixAt(kp++,PH)}};
+  const showCrowd=st.crowd&&!(st.mode==='over'&&conc&&st.map);
+  if(showCrowd){
+    for(let i=0;i<seats.n;i++){
+      if(seatRand[i]>dens||i===st.seat||(conc&&seatTier[i]<0))continue;
+      const x=seats.X[i],y=seats.Z[i],z=seats.Yt[i];
+      put(x,y,z,conc?Math.atan2(tgt.x-x,tgt.z-z):seats.yaw[i],stand?1:.72,ph&&seatRand[i]<dens*0.35);
+    }
+    if(conc){const nf=st.q==='lo'?Math.floor(floorPts.length*0.65):floorPts.length;
+      for(let i=0;i<nf;i++){const [x,z,j]=floorPts[i];if(st.floor&&Math.hypot(x-st.floor.x,z-st.floor.z)<.55)continue;
+        put(x,0,z,-Math.PI/2+j*0.4+Math.atan2(-z,8)*0.15,1,ph&&seatRand[seats.n+i]<0.4)}}
+  }
+  bodyM.count=headM.count=k;phoneM.count=kp;
+  for(const m of[bodyM,headM,phoneM])m.instanceMatrix.needsUpdate=true;
+}
+// ---------- model ----------
+let objs=[],blockers=[],roofMeshes=[],lightHeads=[];
+const onModel=g=>{
+  g.scene.traverse(o=>{if(!o.isMesh)return;
+    const flat=/^Ground|^Pitch|^Track|^Infield|^Jumps/.test(o.name);
+    o.castShadow=!flat;o.receiveShadow=true;o.material=o.material.clone();o.material.side=THREE.DoubleSide;objs.push(o);
+    if(!flat)blockers.push(o);
+    if(/^Roof_canopy/.test(o.name))roofMeshes.push(o);
+    if(/Floodlight_heads/.test(o.name)){o.material.emissive=new THREE.Color(0xfff2c0);lightHeads.push(o)}
+    if(/Cauldron_flame/.test(o.name)){o.material.emissive=new THREE.Color(0xff6a10);o.material.emissiveIntensity=1}});
+  S.add(g.scene);
+};
+async function loadModel(){
+  const r=await fetch('stadium-700.gltf.json');const rd=r.body.getReader();const parts=[];let n=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;$('load').textContent=`กำลังโหลดสนาม… ${(n/1048576).toFixed(1)} MB`}
+  const j=JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
+  const b64=j.buffers[0].uri.split(',')[1];delete j.buffers[0].uri;
+  const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+  let js=new TextEncoder().encode(JSON.stringify(j));const jp=(4-js.length%4)%4;if(jp){const t=new Uint8Array(js.length+jp);t.set(js);t.fill(32,js.length);js=t}
+  const bp=(4-bin.length%4)%4,bl=bin.length+bp,total=12+8+js.length+8+bl;
+  const buf=new ArrayBuffer(total),dv=new DataView(buf),u=new Uint8Array(buf);
+  dv.setUint32(0,0x46546C67,true);dv.setUint32(4,2,true);dv.setUint32(8,total,true);
+  dv.setUint32(12,js.length,true);dv.setUint32(16,0x4E4F534A,true);u.set(js,20);
+  const o=20+js.length;dv.setUint32(o,bl,true);dv.setUint32(o+4,0x004E4942,true);u.set(bin,o+8);
+  return new Promise((ok,bad)=>new GLTFLoader().parse(buf,'',ok,bad));
+}
+function decodeSeats(d){
+  const b=(s,T)=>{const u=Uint8Array.from(atob(s),c=>c.charCodeAt(0));return new T(u.buffer)};
+  const x=b(d.x,Int32Array),y=b(d.y,Int32Array),z=b(d.z,Int16Array),a=b(d.a,Int16Array),zo=b(d.zone,Uint8Array),ro=b(d.row,Uint8Array);
+  const n=d.n,X=new Float32Array(n),Z=new Float32Array(n),Yt=new Float32Array(n),yaw=new Float32Array(n),num=new Uint16Array(n);
+  const idx=d.zones.map(zz=>Array.from({length:zz.rows},()=>[]));
+  for(let i=0;i<n;i++){X[i]=x[i]/100;Yt[i]=-y[i]/100;Z[i]=z[i]/100;const ang=a[i]/1000;yaw[i]=Math.atan2(Math.cos(ang),-Math.sin(ang));
+    const L=idx[zo[i]][ro[i]];L.push(i);num[i]=L.length}
+  return {n,X,Z,Yt,yaw,num,zone:zo,row:ro,zones:d.zones,idx,dir:i=>{const ang=a[i]/1000;return new THREE.Vector3(Math.cos(ang),0,-Math.sin(ang))}};
+}
+// ---------- focus / seat view ----------
+const focus=()=>st.ev==='foot'?new THREE.Vector3(0,0,0):new THREE.Vector3(SX1,LED_Y0+LED_H*0.45,0);
+const stageFront=()=>new THREE.Vector3(SX0,SH,0);
+let yaw=0,pitch=0,eye=new THREE.Vector3(),fly=null,anim=null,viewNote='';
+const eyeH=()=>st.pose==='stand'?1.62:1.2;
+function lookAt(p){const d=p.clone().sub(eye);yaw=Math.atan2(-d.x,-d.z);pitch=Math.atan2(d.y,Math.hypot(d.x,d.z))}
+function camDir(){return new THREE.Vector3(-Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch))}
+function seatEye(i){return new THREE.Vector3(seats.X[i],seats.Z[i]+eyeH(),seats.Yt[i]).add(seats.dir(i).multiplyScalar(-0.05))}
+function enterSeat(i,note=''){viewNote=note;st.seat=i;st.floor=null;st.mode='seat';layoutCrowd();showMap();startFly(seatEye(i),focus());syncPicker()}
+function enterFloor(x,z,note=''){viewNote=note;st.seat=-1;st.floor={x,z};st.mode='seat';layoutCrowd();showMap();startFly(new THREE.Vector3(x,1.62,z),focus())}
+function startFly(e1,t1){const e0=cam.position.clone(),d0=cam.getWorldDirection(new THREE.Vector3());
+  eye.copy(e1);lookAt(t1);fly={e0,e1:e1.clone(),d0,d1:camDir(),t:0};ctl.enabled=false;$('hint').style.display='none';updInfo()}
+function overview(){st.mode='over';st.seat=-1;st.floor=null;layoutCrowd();showMap();ctl.enabled=true;cam.fov=45;cam.updateProjectionMatrix();fly=null;
+  anim={p0:cam.position.clone(),t0:ctl.target.clone(),p1:new THREE.Vector3(150,150,170),t1:new THREE.Vector3(-10,5,0),t:0};$('info').style.display='none';$('hint').style.display='block'}
+function showMap(){const on=st.ev==='con'&&st.map&&st.mode==='over';if(tiles)tiles.visible=on;labels.visible=on;fzGroup.visible=st.ev==='con'&&st.map&&st.mode==='over'}
+// ---------- info card ----------
+const rc=new THREE.Raycaster();
+function tierOfView(){if(st.ev!=='con')return null;if(st.seat>=0)return seatTier[st.seat];const f=st.floor&&inFZ(st.floor.x,st.floor.z);return f?TI[f.tier]:null}
+function updInfo(){
+  const el=$('info');if(st.mode!=='seat'){el.style.display='none';return}
+  const conc=st.ev==='con';const tgt=conc?stageFront():new THREE.Vector3(0,0,0);const dist=eye.distanceTo(tgt);
+  rc.set(eye,new THREE.Vector3(0,1,0));rc.far=80;const roof=rc.intersectObjects(roofMeshes,false).length>0;
+  const sd=sunDir();let shade='กลางคืน';
+  if(sd.y>0.02){rc.set(eye,sd);rc.far=600;shade=rc.intersectObjects(blockers,false).length?'<span class="good">อยู่ในร่ม</span>':'<span class="bad">โดนแดด</span>'}
+  let title,tag='';
+  if(st.seat>=0){const i=st.seat,zz=seats.zones[seats.zone[i]];title=`${ZFULL[zz.id]} · แถว ${seats.row[i]+1} · ที่นั่ง ${seats.num[i]}`}
+  else{const f=st.floor&&inFZ(st.floor.x,st.floor.z);title=f?`โซนยืน ${f.name}`:'พื้นสนาม'}
+  const t=tierOfView();
+  if(conc&&t!==null)tag=t>=0?`<span class="tg" style="background:${TIERS[t].col}">${TIERS[t].name} · ฿${fmt(TIERS[t].price)}</span>`:`<span class="tg" style="background:#555b60">หลังจอ LED · ไม่เปิดขาย</span>`;
+  el.innerHTML=`<b>${title}</b>${viewNote?` <span style="color:var(--mut);font-size:13px">(${viewNote})</span>`:''}<br>${tag}<dl><dt>${conc?'ถึงหน้าเวที':'ถึงกลางสนาม'}</dt><dd>${dist.toFixed(0)} ม.</dd><dt>ระดับสายตา</dt><dd>${eye.y.toFixed(1)} ม.</dd>${conc?`<dt>เสียงช้ากว่าภาพ</dt><dd>${(dist/343).toFixed(2)} วินาที</dd>`:''}<dt>หลังคา</dt><dd>${roof?'<span class="good">มีหลังคา</span>':'ไม่มีหลังคา'}</dd><dt>แดดตอนนี้</dt><dd>${shade}</dd></dl>`;
+  el.style.display='block';
+}
+// ---------- tier list ----------
+const DENS=2.5; // people per m2 when sold standing
+function floorCap(tid){let a=0;for(const f of FZ){if(f.tier!==tid)continue;const [x0,x1,z0,z1]=f.r;a+=(x1-x0)*(z1-z0);
+  const ox=Math.max(0,Math.min(x1,FOH.x+FOH.hx+0.6)-Math.max(x0,FOH.x-FOH.hx-0.6)),oz=Math.max(0,Math.min(z1,FOH.z+FOH.hz+0.6)-Math.max(z0,FOH.z-FOH.hz-0.6));a-=ox*oz}
+  return Math.round(a*DENS/10)*10}
+function renderTiers(){
+  const box=$('tiers');let rev=0;
+  box.innerHTML=TIERS.map((t,i)=>{const isFloor=FZ.some(f=>f.tier===t.id);const n=isFloor?floorCap(t.id):tierSeats[i].length;rev+=n*t.price;
+    return `<div class="tier"><span class="sw" style="background:${t.col}"></span><span class="nm">${t.name}</span><span class="pr">฿<input type="number" inputmode="numeric" min="0" step="100" value="${t.price}" data-i="${i}" aria-label="ราคา ${t.name}"></span><span class="ct">${isFloor?'ขายยืนได้ราว ':''}${fmt(n)} ${isFloor?'คน':'ที่'}</span><button data-v="${i}">ดูวิว</button></div>`}).join('')+
+    `<div class="tier cl"><span class="sw" style="background:#555b60"></span><span class="nm">หลังจอ LED (ไม่เปิดขาย)</span><span></span><span class="ct">${fmt(seatTier.filter(t=>t<0).length)} ที่</span></div>`;
+  $('rev').innerHTML=`รายได้ถ้าขายหมด ราว <b>฿${fmt(rev)}</b>`;
+}
+$('tiers').addEventListener('change',e=>{const i=e.target.dataset.i;if(i===undefined)return;TIERS[i].price=Math.max(0,Math.round(+e.target.value||0));
+  try{localStorage.setItem('seat700-prices',JSON.stringify(Object.fromEntries(TIERS.map(t=>[t.id,t.price]))))}catch(_){}
+  renderTiers();makeLabels();updInfo()});
+const NOTES=['แถวหน้าสุดของโซน','กลางโซน','ไกลสุดของโซน'];
+$('tiers').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;const i=+b.dataset.v,t=TIERS[i];const c=(tierCycle[i]??-1)+1;tierCycle[i]=c%3;const k=tierCycle[i];
+  const fz=FZ.filter(f=>f.tier===t.id);
+  if(fz.length){const f=fz[c%fz.length];const [x0,x1,z0,z1]=f.r;const fx=[x1-1.2,(x0+x1)/2,x0+1.2][k];enterFloor(fx,(z0+z1)/2+(z0<0?3:-3),`โซน ${f.name} · ${NOTES[k]}`)}
+  else{const L=tierSeats[i];if(!L.length)return;enterSeat(L[Math.min(L.length-1,Math.floor([0.02,0.5,0.97][k]*L.length))],NOTES[k])}
+  if(mobile)$('side').classList.remove('open')});
+// ---------- sun (Chiang Mai 18.84N 98.96E) ----------
+const LAT=18.8397*Math.PI/180,LON=98.9594;
+function sunAzEl(){
+  const [Y,Mo,D]=$('date').value.split('-').map(Number);const mins=+$('timeR').value;
+  const t=Date.UTC(Y,Mo-1,D,0,mins)-7*3600e3;const d=(t-Date.UTC(2000,0,1,12))/864e5;const r=Math.PI/180;
+  const g=(357.529+0.98560028*d)*r,q=280.459+0.98564736*d,L=(q+1.915*Math.sin(g)+0.020*Math.sin(2*g))*r,e=(23.439-0.00000036*d)*r;
+  const ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),dec=Math.asin(Math.sin(e)*Math.sin(L));
+  const gmst=((18.697374558+24.06570982441908*d)%24+24)%24;const H=(gmst*15+LON)*r-ra;
+  const el=Math.asin(Math.sin(LAT)*Math.sin(dec)+Math.cos(LAT)*Math.cos(dec)*Math.cos(H));
+  const az=Math.atan2(-Math.sin(H),Math.tan(dec)*Math.cos(LAT)-Math.sin(LAT)*Math.cos(H));
+  return {az,el};
+}
+function sunDir(){const {az,el}=sunAzEl();return new THREE.Vector3(Math.cos(el)*Math.sin(az),Math.sin(el),-Math.cos(el)*Math.cos(az))}
+const skyDay=new THREE.Color(0xcfe0ea),skySet=new THREE.Color(0xf0b07a),skyNight=new THREE.Color(0x070b16);
+let night=0;
+function applyTime(){
+  const m=+$('timeR').value;$('timeO').textContent=`${String(m/60|0).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
+  const sd=sunDir(),el=Math.asin(sd.y)*180/Math.PI;
+  const day=THREE.MathUtils.clamp((el+6)/18,0,1),low=THREE.MathUtils.clamp(1-Math.abs(el-2)/10,0,1);
+  const sky=skyNight.clone().lerp(skyDay,day).lerp(skySet,low*0.6);S.background=sky;S.fog=new THREE.Fog(sky,600,1600);
+  sun.position.copy(sd).multiplyScalar(400);sun.intensity=el>0?2.6*THREE.MathUtils.clamp(el/8,0,1):0;
+  sun.color.setHSL(0.09,0.7*low,0.5+0.5*(1-low*0.5));
+  hemi.intensity=0.12+1.28*day;night=1-day;
+  lamp.intensity=night*(st.ev==='foot'?1.5:0.55);
+  lightHeads.forEach(o=>o.material.emissiveIntensity=0.3+night*3*(st.ev==='foot'?1:0.4));
+  beams.forEach(b=>b.visible=night>0.5&&st.ev==='con');
+  updInfo();
+}
+// ---------- LED wall content ----------
+let beat=0;
+function drawLed(t){
+  const w=ledCv.width,h=ledCv.height,g=lctx;const hue=(t*25)%360;
+  const gr=g.createLinearGradient(0,0,w,h);gr.addColorStop(0,`hsl(${hue},80%,${18+night*12}%)`);gr.addColorStop(1,`hsl(${(hue+120)%360},80%,${14+night*10}%)`);g.fillStyle=gr;g.fillRect(0,0,w,h);
+  const n=32,bw=w/n;for(let i=0;i<n;i++){const v=(Math.sin(t*3+i*0.55)*0.5+0.5)*0.6+beat*0.4*Math.abs(Math.sin(i*1.7+t));
+    g.fillStyle=`hsl(${(hue+i*6)%360},90%,${55+beat*20}%)`;g.fillRect(i*bw+1,h-v*h*0.8,bw-2,v*h*0.8)}
+  g.fillStyle='rgba(255,255,255,.9)';g.font='700 34px "IBM Plex Sans Thai",sans-serif';g.textAlign='center';g.fillText('LIVE · 700 ปี',w/2,46);
+  ledTex.needsUpdate=true}
+// ---------- fireworks ----------
+const FW_N=6,FW_P=320;
+const fwGeo=new THREE.BufferGeometry();const fwPos=new Float32Array(FW_N*FW_P*3),fwCol=new Float32Array(FW_N*FW_P*3),fwVel=new Float32Array(FW_N*FW_P*3);
+fwGeo.setAttribute('position',new THREE.BufferAttribute(fwPos,3));fwGeo.setAttribute('color',new THREE.BufferAttribute(fwCol,3));
+const fwMat=new THREE.PointsMaterial({size:mobile?2.2:1.6,vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,sizeAttenuation:true});
+const fw=new THREE.Points(fwGeo,fwMat);fw.frustumCulled=false;S.add(fw);
+const shells=[];for(let s=0;s<FW_N;s++)shells.push({t:-1,state:0});
+for(let i=0;i<fwPos.length;i+=3)fwPos[i+1]=-999;
+function launch(delay=0){const s=shells.find(x=>x.state===0);if(!s)return;
+  s.state=1;s.t=-delay;s.o=new THREE.Vector3(6+Math.random()*14,0,(Math.random()-.5)*50);s.h=55+Math.random()*30;s.c=new THREE.Color().setHSL(Math.random(),1,.6);s.c2=new THREE.Color().setHSL(Math.random(),1,.7);s.boomed=false}
+function stepFw(dt){
+  shells.forEach((s,si)=>{if(s.state===0)return;s.t+=dt;const base=si*FW_P*3;
+    if(s.t<0)return;
+    if(s.state===1){const k=Math.min(1,s.t/1.4);const y=s.h*(1-(1-k)**2);for(let p=0;p<6;p++){const j=base+p*3;fwPos[j]=s.o.x;fwPos[j+1]=y-p*1.2;fwPos[j+2]=s.o.z;fwCol[j]=1;fwCol[j+1]=.8;fwCol[j+2]=.5}
+      if(k>=1){s.state=2;s.t=0;for(let p=0;p<FW_P;p++){const j=base+p*3;const u=Math.random()*2-1,a=Math.random()*Math.PI*2,r=Math.sqrt(1-u*u),sp=16+Math.random()*6;
+        fwVel[j]=r*Math.cos(a)*sp;fwVel[j+1]=u*sp;fwVel[j+2]=r*Math.sin(a)*sp;fwPos[j]=s.o.x;fwPos[j+1]=s.h;fwPos[j+2]=s.o.z;const c=p%3?s.c:s.c2;fwCol[j]=c.r;fwCol[j+1]=c.g;fwCol[j+2]=c.b}
+        boom(new THREE.Vector3(s.o.x,s.h,s.o.z))}}
+    else if(s.state===2){const fade=Math.max(0,1-s.t/2.6);for(let p=0;p<FW_P;p++){const j=base+p*3;fwVel[j+1]-=9.8*dt*0.35;fwVel[j]*=0.985;fwVel[j+1]*=0.985;fwVel[j+2]*=0.985;
+        fwPos[j]+=fwVel[j]*dt;fwPos[j+1]+=fwVel[j+1]*dt;fwPos[j+2]+=fwVel[j+2]*dt;fwCol[j]*=0.985;fwCol[j+1]*=0.985;fwCol[j+2]*=0.985}
+      if(fade<=0){s.state=0;for(let p=0;p<FW_P;p++)fwPos[base+p*3+1]=-999}}});
+  fwGeo.attributes.position.needsUpdate=true;fwGeo.attributes.color.needsUpdate=true}
+function volley(){for(let i=0;i<5;i++)launch(i*0.35)}
+// ---------- sound (Web Audio, made in the browser) ----------
+let AC=null,master,musicGain,crowdGain,beatTimer=null;
+function noiseBuf(sec){const b=AC.createBuffer(1,AC.sampleRate*sec,AC.sampleRate);const d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
+function startAudio(){
+  AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();
+  if(!master){master=AC.createGain();master.connect(AC.destination);musicGain=AC.createGain();musicGain.connect(master);crowdGain=AC.createGain();crowdGain.connect(master);
+    const n=AC.createBufferSource();n.buffer=noiseBuf(4);n.loop=true;const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=900;bp.Q.value=0.6;n.connect(bp).connect(crowdGain);n.start()}
+  master.gain.value=0.8;let step=0;const bpm=124,sp=60/bpm/2;let next=AC.currentTime+0.1;
+  clearInterval(beatTimer);beatTimer=setInterval(()=>{while(next<AC.currentTime+0.2){sched(next,step++);next+=sp}},50);
+}
+function stopAudio(){clearInterval(beatTimer);if(master)master.gain.value=0}
+function listenDelay(){return st.ev==='con'&&st.mode==='seat'?eye.distanceTo(stageFront())/343:0}
+function sched(t,step){
+  const d=listenDelay(),far=st.mode==='seat'?eye.distanceTo(stageFront()):80;const vol=Math.min(1,25/Math.max(10,far));
+  musicGain.gain.setTargetAtTime(st.ev==='con'?0.55*vol+0.08:0,AC.currentTime,0.2);crowdGain.gain.value=st.ev==='con'?0.05:0.08;
+  if(st.ev!=='con')return;const tt=t+d;
+  if(step%2===0){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(140,tt);o.frequency.exponentialRampToValueAtTime(42,tt+0.18);g.gain.setValueAtTime(1,tt);g.gain.exponentialRampToValueAtTime(0.001,tt+0.3);o.connect(g).connect(musicGain);o.start(tt);o.stop(tt+0.32);
+    setTimeout(()=>{beat=1},Math.max(0,(t-AC.currentTime)*1000))}
+  const h=AC.createBufferSource();h.buffer=noiseBuf(0.05);const hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=7000;const hg=AC.createGain();hg.gain.value=step%2?0.25:0.12;h.connect(hp).connect(hg).connect(musicGain);h.start(tt);
+  const notes=[55,55,65.4,49];const o=AC.createOscillator(),g=AC.createGain();o.type='sawtooth';o.frequency.value=notes[(step>>3)%4];const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=400;
+  g.gain.setValueAtTime(0.18,tt);g.gain.exponentialRampToValueAtTime(0.001,tt+0.22);o.connect(lp).connect(g).connect(musicGain);o.start(tt);o.stop(tt+0.25);
+}
+function boom(p){if(!AC||!st.snd)return;const d=(st.mode==='seat'?eye.distanceTo(p):cam.position.distanceTo(p));const t=AC.currentTime+d/343;
+  const s=AC.createBufferSource();s.buffer=noiseBuf(1.5);const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=300;const g=AC.createGain();
+  g.gain.setValueAtTime(Math.min(1.2,60/d),t);g.gain.exponentialRampToValueAtTime(0.001,t+1.4);s.connect(lp).connect(g).connect(master);s.start(t)}
+// ---------- quality ----------
+function applyQ(){
+  const hi=st.q==='hi';R.setPixelRatio(Math.min(devicePixelRatio,hi?2:1.25));
+  R.shadowMap.enabled=hi||!mobile;sun.shadow.mapSize.set(hi?2048:1024,hi?2048:1024);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
+  S.traverse(o=>{if(o.material&&!Array.isArray(o.material))o.material.needsUpdate=true});
+  layoutCrowd();size();
+}
+// ---------- events ----------
+function applyEv(){
+  const con=st.ev==='con';stage.visible=con;$('conBox').style.display=con?'block':'none';
+  $('lookB').textContent=con?'หันไปที่เวที':'หันไปกลางสนาม';
+  if(!con&&st.floor)overview();
+  layoutCrowd();showMap();applyTime();if(st.mode==='seat'){lookAt(focus());updInfo()}
+}
+// ---------- UI wiring ----------
+const segs=(id,key,fn)=>{const el=$(id);const sync=()=>el.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===st[key]));
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;st[key]=b.dataset.v;sync();fn()};sync()};
+segs('ev','ev',applyEv);
+segs('pose','pose',()=>{layoutCrowd();if(st.mode==='seat'){eye.y=(st.seat>=0?seats.Z[st.seat]:0)+eyeH();updInfo()}});
+segs('q','q',applyQ);
+$('crowdC').onchange=e=>{st.crowd=e.target.checked;layoutCrowd()};
+$('phoneC').onchange=e=>{st.phone=e.target.checked;layoutCrowd()};
+$('mapC').onchange=e=>{st.map=e.target.checked;showMap();layoutCrowd()};
+$('autoC').onchange=e=>{st.auto=e.target.checked};
+$('sndC').onchange=e=>{st.snd=e.target.checked;st.snd?startAudio():stopAudio()};
+$('nightB').onclick=()=>{$('timeR').value=1230;applyTime();volley()};
+$('fwB').onclick=()=>volley();
+const today=new Date(Date.now()+7*3600e3).toISOString().slice(0,10);$('date').value=today;
+$('date').onchange=applyTime;$('timeR').oninput=applyTime;
+$('tog').onclick=()=>$('side').classList.toggle('open');
+$('ovB').onclick=overview;
+$('lookB').onclick=()=>{if(st.mode==='seat'){lookAt(focus());st.fov=60;cam.fov=60;cam.updateProjectionMatrix()}else overview()};
+const zoom=f=>{if(st.mode==='seat'){st.fov=THREE.MathUtils.clamp(st.fov*f,12,75);cam.fov=st.fov;cam.updateProjectionMatrix()}else{cam.position.sub(ctl.target).multiplyScalar(f).add(ctl.target)}};
+$('zIn').onclick=()=>zoom(0.7);$('zOut').onclick=()=>zoom(1/0.7);
+function fillZones(){$('zone').innerHTML=seats.zones.map((z,i)=>`<option value="${i}">${ZFULL[z.id]} · ${fmt(z.seats)} ที่</option>`).join('')}
+function rowList(){return seats.idx[+$('zone').value]}
+function syncRows(keep){const rows=rowList();const first=rows.findIndex(r=>r.length);const last=rows.length;
+  $('rowR').min=first+1;$('rowR').max=last;if(!keep)$('rowR').value=Math.min(last,Math.max(first+1,Math.round((first+last)/2)));syncSeats(keep)}
+function syncSeats(keep){const r=rowList()[+$('rowR').value-1]||[];$('rowO').textContent=$('rowR').value;$('seatR').max=Math.max(1,r.length);
+  if(!keep)$('seatR').value=Math.ceil(r.length/2);$('seatO').textContent=$('seatR').value}
+function syncPicker(){if(st.seat<0)return;const i=st.seat;$('zone').value=seats.zone[i];syncRows(true);$('rowR').value=seats.row[i]+1;syncSeats(true);$('seatR').value=seats.num[i];$('seatO').textContent=seats.num[i];$('rowO').textContent=seats.row[i]+1}
+$('zone').onchange=()=>syncRows(false);$('rowR').oninput=()=>syncSeats(false);$('seatR').oninput=()=>$('seatO').textContent=$('seatR').value;
+$('goSeat').onclick=()=>{const r=rowList()[+$('rowR').value-1];if(!r||!r.length)return;enterSeat(r[Math.min(r.length,+$('seatR').value)-1]);if(mobile)$('side').classList.remove('open')};
+// pointer
+const mv=new THREE.Vector2();let down=null,drag=null;const touches=new Map();let pinch0=0,fov0=60;
+cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];touches.set(e.pointerId,[e.clientX,e.clientY]);if(AC&&st.snd)AC.resume();
+  if(st.mode==='seat'){cv.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,yaw,pitch};
+    if(touches.size===2){const [a,b]=[...touches.values()];pinch0=Math.hypot(a[0]-b[0],a[1]-b[1]);fov0=st.fov;drag=null}}});
+cv.addEventListener('pointermove',e=>{if(touches.has(e.pointerId))touches.set(e.pointerId,[e.clientX,e.clientY]);
+  if(st.mode!=='seat'||fly)return;
+  if(touches.size===2&&pinch0){const [a,b]=[...touches.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);st.fov=THREE.MathUtils.clamp(fov0*pinch0/d,12,75);cam.fov=st.fov;cam.updateProjectionMatrix();return}
+  if(!drag)return;const k=(cam.fov/60)*0.005;yaw=drag.yaw+(e.clientX-drag.x)*k;pitch=THREE.MathUtils.clamp(drag.pitch+(e.clientY-drag.y)*k,-1.2,1.2)});
+cv.addEventListener('pointerup',e=>{touches.delete(e.pointerId);if(touches.size<2)pinch0=0;drag=null;
+  if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6||st.mode!=='over'||!seats){down=null;return}down=null;
+  const r=cv.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(mv,cam);rc.far=3000;
+  const h=rc.intersectObjects(objs,false)[0];if(!h)return;const p=h.point;
+  if(st.ev==='con'&&p.y<0.5&&inFZ(p.x,p.z)){enterFloor(p.x,p.z);return}
+  let best=-1,bd=36;for(let i=0;i<seats.n;i++){const d=(seats.X[i]-p.x)**2+(seats.Z[i]-p.y)**2+(seats.Yt[i]-p.z)**2;if(d<bd){bd=d;best=i}}
+  if(best>=0)enterSeat(best)});
+cv.addEventListener('pointercancel',e=>{touches.delete(e.pointerId);drag=null;down=null});
+cv.addEventListener('wheel',e=>{if(st.mode!=='seat')return;e.preventDefault();zoom(e.deltaY>0?1.1:1/1.1)},{passive:false});
+addEventListener('keydown',e=>{if(st.mode!=='seat'||e.target.tagName==='INPUT')return;const s=0.04;if(e.key==='ArrowLeft')yaw+=s;if(e.key==='ArrowRight')yaw-=s;if(e.key==='ArrowUp')pitch=Math.min(1.2,pitch+s);if(e.key==='ArrowDown')pitch=Math.max(-1.2,pitch-s);if(e.key==='Escape')overview()});
+// ---------- loop ----------
+const size=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};addEventListener('resize',size);
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;const clock=new THREE.Clock();let ledT=0,autoT=0;
+R.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),0.05),t=clock.elapsedTime;
+  if(anim){anim.t=Math.min(1,anim.t+(rm?1:0.03));const k=1-Math.pow(1-anim.t,3);cam.position.lerpVectors(anim.p0,anim.p1,k);ctl.target.lerpVectors(anim.t0,anim.t1,k);if(anim.t>=1)anim=null}
+  if(st.mode==='seat'){
+    if(fly){fly.t=Math.min(1,fly.t+(rm?1:0.022));const k=fly.t<.5?4*fly.t**3:1-Math.pow(-2*fly.t+2,3)/2;
+      cam.position.lerpVectors(fly.e0,fly.e1,k);const d=fly.d0.clone().lerp(fly.d1,k).normalize();cam.lookAt(cam.position.clone().add(d));
+      cam.fov=THREE.MathUtils.lerp(cam.fov,st.fov,0.08);cam.updateProjectionMatrix();if(fly.t>=1){fly=null;cam.fov=st.fov;cam.updateProjectionMatrix()}}
+    else{cam.position.copy(eye);cam.lookAt(eye.clone().add(camDir()))}
+  }else ctl.update();
+  if(st.ev==='con'){
+    if(!(st.snd&&AC))beat=(Math.sin(t*Math.PI*2*124/60)>0.85)?1:beat;
+    beat*=0.9;ledT+=dt;if(ledT>(st.q==='lo'?0.08:0.04)){ledT=0;drawLed(t)}
+    mEdge.color.setHSL((t*0.1)%1,0.8,0.5+beat*0.3);
+    if(beams[0].visible)beams.forEach((b,i)=>{const fl=b.userData.floor;b.rotation.z=(fl?1.25:0.5)+(fl?0.12:0.4)*Math.sin(t*0.8+i*0.9);b.rotation.x=(fl?0.35:0.6)*Math.sin(t*0.6+i*1.3);
+      b.material.color.setHSL(((t*0.07)+i*0.08)%1,0.9,0.55);b.material.opacity=(fl?0.1:0.12)+beat*0.08});
+    if(st.auto&&night>0.6){autoT-=dt;if(autoT<=0){autoT=5+Math.random()*4;volley()}}
+  }
+  stepFw(dt);
+  R.render(S,cam)});
+// ---------- start ----------
+(async()=>{try{
+  const [g,sj]=await Promise.all([loadModel(),fetch('seats.json').then(r=>r.json())]);
+  onModel(g);seats=decodeSeats(sj);assignTiers();makeCrowd();makeTiles();makeLabels();renderTiers();fillZones();$('zone').value=7;syncRows(false);
+  $('load').remove();cam.position.set(330,240,300);ctl.target.set(0,5,0);
+  applyEv();applyQ();overview();if(!mobile)$('side').classList.add('open');
+}catch(e){console.error(e);$('load').textContent='โหลดสนามไม่สำเร็จ ลองรีเฟรชหน้านี้อีกครั้ง'}})();
+}
+</script>
+</body>
+</html>
